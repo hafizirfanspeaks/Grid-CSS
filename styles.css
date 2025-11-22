@@ -1,0 +1,138 @@
+/* Reset and basic body */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html,body { height: 100%; }
+body{
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  background: #2f3336; /* dark page background like image */
+  padding: 20px;
+  color: white;
+}
+
+/* page wrapper */
+.page{
+  max-width: 1100px;      /* similar width to image */
+  margin: 0 auto;
+  display: grid;
+  gap: 18px;
+  /* define grid for overall layout */
+  grid-template-columns: 220px 1fr; /* left sidebar and right content column */
+  grid-template-rows: auto 1fr auto; /* header / content / footer */
+  grid-template-areas:
+    "header header"
+    "sidebar main"
+    "footer footer";
+}
+
+/* header and footer common style */
+.header, .footer {
+  grid-column: 1 / -1; /* span both columns */
+  padding: 20px;
+  border-radius: 8px;
+  text-align: center;
+  font-weight: 700;
+  letter-spacing: .4px;
+  box-shadow: 0 6px 0 rgba(0,0,0,0.85), 0 6px 18px rgba(0,0,0,0.45);
+  border: 6px solid rgba(0,0,0,0.9);
+}
+
+/* exact-ish purple→blue gradient for header/footer (match picture) */
+.header, .footer {
+  background: linear-gradient(135deg, #7a55f6 0%, #6b57d9 25%, #3aa4ff 65%, #2fe0c1 100%);
+}
+
+/* sidebar */
+.sidebar{
+  grid-area: sidebar;
+  padding: 20px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  text-align: center;
+  min-height: 360px; /* tall column like in image */
+  border: 6px solid rgba(0,0,0,0.9);
+  box-shadow: 0 6px 0 rgba(0,0,0,0.85), 0 6px 18px rgba(0,0,0,0.45);
+  background: linear-gradient(180deg, #2fe0c1 0%, #1da18f 100%); /* teal gradient like picture */
+}
+
+/* main area (right side) */
+.main{
+  grid-area: main;
+  display: grid;
+  gap: 18px;
+  /* create a sub-grid for the three content boxes:
+     first row: one wide box (Content-1)
+     second row: two equal boxes (Content-2 and Content-3)
+  */
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: auto auto;
+  grid-template-areas:
+    "c1 c1"
+    "c2 c3";
+  align-content: start;
+}
+
+/* common card style for content boxes */
+.content{
+  height: 160px;
+  border-radius: 6px;
+  padding: 24px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:700;
+  letter-spacing:.4px;
+  text-align:center;
+  border: 6px solid rgba(0,0,0,0.9);
+  box-shadow: 0 6px 0 rgba(0,0,0,0.85), 0 6px 18px rgba(0,0,0,0.45);
+}
+
+/* Content-1: wide box */
+.content-1{
+  grid-area: c1;
+  height: 190px; /* slightly taller */
+  background: linear-gradient(135deg, #6b57d9 0%, #3aa4ff 55%, #15cbd0 100%);
+}
+
+/* Content-2 */
+.content-2{
+  grid-area: c2;
+  height: 140px;
+  background: linear-gradient(135deg, #5b4ff0 0%, #3aa4ff 55%, #12d4b9 100%);
+}
+
+/* Content-3 */
+.content-3{
+  grid-area: c3;
+  height: 140px;
+  background: linear-gradient(135deg, #7859e8 0%, #3aa4ff 55%, #14e0c1 100%);
+}
+
+/* visual spacing similar to picture: add small inner white text glow */
+.header, .footer, .sidebar, .content {
+  color: #fff;
+  text-shadow: 0 1px 0 rgba(0,0,0,0.4);
+  font-size: 18px;
+}
+
+/* responsive behaviour for narrow screens */
+@media (max-width: 820px){
+  .page{
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "header"
+      "sidebar"
+      "main"
+      "footer";
+  }
+  .sidebar { min-height: 180px; }
+  .main {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "c1"
+      "c2"
+      "c3";
+  }
+  .content { height: 120px; }
+}
